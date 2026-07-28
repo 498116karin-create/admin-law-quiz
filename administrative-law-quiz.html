@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>สอบย่อย คำสั่งทางปกครอง 1.2569</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #F6F1E4;
+    font-family: 'Sarabun', sans-serif;
+    color: #1F2A37;
+  }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  .letterhead { text-align: center; margin-bottom: 36px; }
+  .title { font-family: 'Noto Serif Thai', serif; font-size: 26px; font-weight: 700; }
+  .subtitle { font-size: 14px; color: #8A7F63; margin-top: 4px; }
+  .rule {
+    width: 120px; height: 3px; margin: 18px auto 0;
+    background: repeating-linear-gradient(90deg, #A9823C 0, #A9823C 6px, transparent 6px, transparent 10px);
+  }
+
+  .card {
+    background: #FBF8EF;
+    border: 1px solid #DCD3B4;
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    border-left: 4px solid #A9823C;
+  }
+  .student-card { margin-bottom: 28px; }
+
+  label.field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #4A4230; }
+  .required { color: #A63328; }
+
+  #studentName {
+    width: 100%; border: none; border-bottom: 2px solid #C9C2A8; background: transparent;
+    padding: 6px 2px; font-size: 15px; font-family: 'Sarabun', sans-serif; outline: none; color: #1F2A37;
+  }
+  #studentName:disabled { color: #8A7F63; }
+
+  .q-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 10px; }
+  .q-text { font-family: 'Noto Serif Thai', serif; font-weight: 600; font-size: 15.5px; line-height: 1.6; }
+  .q-num { color: #A9823C; }
+  .q-status { font-size: 12px; color: #8A7F63; white-space: nowrap; flex-shrink: 0; }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    padding: 10px 14px; border-radius: 5px; border: 1.5px solid #DCD3B4; background: transparent;
+    cursor: pointer; font-family: 'Sarabun', sans-serif; font-size: 14.5px; color: #1F2A37;
+    transition: border-color .15s ease, background-color .15s ease, transform .1s ease;
+  }
+  .option-btn:active { transform: scale(0.995); }
+  .option-btn .dot {
+    width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #C9C2A8; flex-shrink: 0;
+  }
+  .option-btn.selected .dot { background: #A9823C; border-color: #A9823C; }
+  .option-btn.selected { border-color: #A9823C; background: #F2E9D2; }
+  .option-btn.correct { border-color: #3F6B4F; background: #E9F1EC; }
+  .option-btn.wrong { border-color: #A63328; background: #F6E9E7; }
+  .option-btn.disabled { cursor: default; }
+  .answer-tag { margin-left: auto; font-size: 12px; color: #3F6B4F; }
+
+  .error-box {
+    background: #F6E9E7; border: 1px solid #D9A8A0; color: #A63328;
+    border-radius: 5px; padding: 10px 14px; font-size: 14px; margin-bottom: 16px; display: none;
+  }
+
+  #submitBtn {
+    width: 100%; background: #1F2A37; color: #F6F1E4; border: none; border-radius: 6px;
+    padding: 14px; font-size: 15.5px; font-weight: 600; font-family: 'Sarabun', sans-serif;
+    cursor: pointer; margin-top: 8px;
+  }
+
+  .result-wrap { margin-top: 28px; display: none; flex-direction: column; align-items: center; }
+  .stamp {
+    width: 148px; height: 148px; border-radius: 50%; border: 3px solid #A63328;
+    box-shadow: 0 0 0 3px #F6F1E4, 0 0 0 5px #A63328;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #A63328; background: #FBF8EF;
+    animation: stampDown .6s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .stamp-score { font-family: 'Noto Serif Thai', serif; font-weight: 700; font-size: 22px; margin-top: 4px; }
+  .stamp-label { font-size: 11px; margin-top: 2px; }
+  @keyframes stampDown {
+    0% { opacity: 0; transform: scale(2.4) rotate(-14deg); }
+    60% { opacity: 1; transform: scale(.92) rotate(-14deg); }
+    80% { transform: scale(1.04) rotate(-14deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-14deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+
+  .result-note { margin-top: 18px; font-size: 14px; color: #4A4230; text-align: center; }
+  #resetBtn {
+    margin-top: 20px; display: flex; align-items: center; gap: 6px; background: transparent;
+    border: 1.5px solid #C9C2A8; color: #4A4230; border-radius: 6px; padding: 9px 18px;
+    font-size: 14px; font-family: 'Sarabun', sans-serif; cursor: pointer;
+  }
+
+  .footer-note { text-align: center; font-size: 12px; color: #B0A98A; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="letterhead">
+    <div class="title">สอบย่อย คำสั่งทางปกครอง 1.2569</div>
+    <div class="subtitle">รวม 30 คะแนน · จงเลือกตอบคำตอบที่ถูกต้อง</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="card student-card">
+    <label class="field-label" for="studentName">ชื่อ - สกุล รหัสนักศึกษา <span class="required">*</span></label>
+    <input type="text" id="studentName" placeholder="คำตอบของคุณ" />
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <button id="submitBtn">ส่งคำตอบ</button>
+
+  <div class="result-wrap" id="resultWrap">
+    <div class="stamp">
+      <div class="stamp-score" id="stampScore">รอเฉลย</div>
+      <div class="stamp-label" id="stampLabel">คะแนนที่ได้</div>
+    </div>
+    <div class="result-note" id="resultNote"></div>
+    <button id="resetBtn">↺ ทำแบบทดสอบใหม่</button>
+  </div>
+
+  <div class="footer-note">Hatyai University · แบบทดสอบนี้สร้างขึ้นใหม่เพื่อการฝึกฝน ไม่ใช่ฟอร์มต้นฉบับ</div>
+</div>
+
+<script>
+  // ============================================================
+  // เฉลย (ANSWER KEY) — แก้ไขตรงนี้ทีหลังได้เลย
+  // ใส่ 0 = "เป็นคำสั่งทางปกครอง", 1 = "ไม่เป็นคำสั่งทางปกครอง"
+  // ถ้ายังไม่รู้เฉลยข้อไหน ให้ปล่อยเป็น null ไว้ก่อน ระบบจะข้ามการตรวจข้อนั้น
+  // ============================================================
+  const ANSWER_KEY = [null, null, null, null, null, null, null, null, null, null];
+  const POINTS_PER_QUESTION = 3; // 10 ข้อ x 3 คะแนน = 30 คะแนน
+
+  const QUESTIONS = [
+    "การวินิจฉัยอุทธรณ์กรณีการเพิกถอนการออกโฉนดที่ดิน",
+    "การพิจารณาให้การสนับสนุนสินเชื่อแก่ตลาดในความส่งเสริมของกรมการค้าภายในที่อนุมัติให้เอกชนกู้เงิน",
+    "การมีหนังสือบอกเลิกสัญญาการใช้ที่ดินราชพัสดุ",
+    "การขยายเวลาสัญญาเช่าที่ดินราชพัสดุ",
+    "นายอำเภอให้รื้อถอนรั้วและสิ่งปลูกสร้างออกไปจากบริเวณที่สาธารณประโยชน์",
+    "การดำเนินการสอบสวนและการสั่งคดีอาญา",
+    "คำสั่งออกโฉนดที่ดิน",
+    "อธิบดีกรมที่ดินให้เพิกถอนการออกเอกสาร น.ส.3 ก.",
+    "การเรียกให้เจ้าหน้าที่ในสังกัดชดใช้ค่าสินไหมทดแทน",
+    "ไม่เลื่อนขั้นเงินเดือนของนายสุทธิชัย ข้าราชการสำนักงานจังหวัดสงขลา",
+  ];
+
+  const OPTIONS = ["เป็นคำสั่งทางปกครอง", "ไม่เป็นคำสั่งทางปกครอง"];
+
+  let answers = Array(QUESTIONS.length).fill(null);
+  let submitted = false;
+
+  const container = document.getElementById("questionsContainer");
+  const errorBox = document.getElementById("errorBox");
+  const submitBtn = document.getElementById("submitBtn");
+  const resultWrap = document.getElementById("resultWrap");
+  const resetBtn = document.getElementById("resetBtn");
+  const studentNameInput = document.getElementById("studentName");
+
+  function render() {
+    container.innerHTML = "";
+    QUESTIONS.forEach((qText, qIndex) => {
+      const key = ANSWER_KEY[qIndex];
+      const selected = answers[qIndex];
+      const isCorrect = submitted && key !== null && selected === key;
+      const isWrong = submitted && key !== null && selected !== key;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      if (submitted) {
+        card.style.borderLeftColor = key === null ? "#C9C2A8" : (isCorrect ? "#3F6B4F" : "#A63328");
+      }
+
+      const head = document.createElement("div");
+      head.className = "q-head";
+      head.innerHTML = `<div class="q-text"><span class="q-num">ข้อ ${qIndex + 1}.</span> ${qText}<span class="required"> *</span></div>`;
+
+      if (submitted) {
+        const status = document.createElement("div");
+        if (key === null) {
+          status.className = "q-status";
+          status.textContent = "ยังไม่มีเฉลย";
+        } else {
+          status.innerHTML = isCorrect
+            ? '<span style="color:#3F6B4F;font-size:18px;">✓</span>'
+            : '<span style="color:#A63328;font-size:18px;">✕</span>';
+        }
+        head.appendChild(status);
+      }
+      card.appendChild(head);
+
+      const optionsWrap = document.createElement("div");
+      optionsWrap.className = "options";
+
+      OPTIONS.forEach((opt, optIndex) => {
+        const isSelected = selected === optIndex;
+        const isTheAnswer = submitted && key === optIndex;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (submitted) btn.classList.add("disabled");
+        if (!submitted && isSelected) btn.classList.add("selected");
+        if (submitted && isSelected && key !== null) btn.classList.add(isCorrect ? "correct" : "wrong");
+        if (submitted && isTheAnswer && !isSelected) btn.classList.add("correct");
+
+        btn.innerHTML = `<span class="dot"></span><span>${opt}</span>` +
+          (submitted && isTheAnswer && !isSelected ? '<span class="answer-tag">คำตอบที่ถูก</span>' : "");
+
+        if (isSelected) btn.querySelector(".dot").style.background = "#A9823C";
+
+        btn.disabled = submitted;
+        btn.addEventListener("click", () => {
+          if (submitted) return;
+          answers[qIndex] = optIndex;
+          errorBox.style.display = "none";
+          render();
+        });
+
+        optionsWrap.appendChild(btn);
+      });
+
+      card.appendChild(optionsWrap);
+      container.appendChild(card);
+    });
+  }
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = "block";
+  }
+
+  submitBtn.addEventListener("click", () => {
+    if (!studentNameInput.value.trim()) {
+      showError("กรุณากรอกชื่อ - สกุล รหัสนักศึกษา");
+      return;
+    }
+    if (answers.some((a) => a === null)) {
+      showError("กรุณาตอบให้ครบทุกข้อก่อนส่งคำตอบ");
+      return;
+    }
+    errorBox.style.display = "none";
+    submitted = true;
+    studentNameInput.disabled = true;
+    submitBtn.style.display = "none";
+    resultWrap.style.display = "flex";
+
+    const gradedCount = ANSWER_KEY.filter((k) => k !== null).length;
+    const correctCount = ANSWER_KEY.reduce((sum, key, i) => (key !== null && answers[i] === key ? sum + 1 : sum), 0);
+    const scoreEarned = correctCount * POINTS_PER_QUESTION;
+    const scorePossible = gradedCount * POINTS_PER_QUESTION;
+
+    const stampScore = document.getElementById("stampScore");
+    const stampLabel = document.getElementById("stampLabel");
+    const resultNote = document.getElementById("resultNote");
+
+    if (gradedCount > 0) {
+      stampScore.textContent = `${scoreEarned}/${scorePossible}`;
+      stampLabel.textContent = "คะแนนที่ได้";
+    } else {
+      stampScore.textContent = "รอเฉลย";
+      stampLabel.textContent = "ยังไม่ใส่เฉลย";
+    }
+
+    if (gradedCount === 0) {
+      resultNote.textContent = "ยังไม่ได้ใส่เฉลยในระบบ (ANSWER_KEY) — เมื่อใส่เฉลยแล้ว ระบบจะตรวจและให้คะแนนอัตโนมัติ";
+    } else if (gradedCount < QUESTIONS.length) {
+      resultNote.textContent = `ตรวจแล้ว ${gradedCount} จาก ${QUESTIONS.length} ข้อ (ข้อที่เหลือยังไม่มีเฉลย)`;
+    } else {
+      resultNote.textContent = `คุณตอบถูก ${correctCount} จาก ${QUESTIONS.length} ข้อ`;
+    }
+
+    render();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    answers = Array(QUESTIONS.length).fill(null);
+    submitted = false;
+    studentNameInput.value = "";
+    studentNameInput.disabled = false;
+    submitBtn.style.display = "block";
+    resultWrap.style.display = "none";
+    errorBox.style.display = "none";
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
